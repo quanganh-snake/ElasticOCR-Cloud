@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Controller tạo VM mới nhưng /health chưa sẵn sàng, kiểm bootstrap trước.",
+    "should_trigger": true
+  },
+  {
+    "query": "HAProxy backend chưa đăng ký dù health và exporter đều ready.",
+    "should_trigger": false
+  },
+  {
+    "query": "Làm báo cáo 10-15 trang từ evidence bootstrap đã lưu.",
+    "should_trigger": false
+  },
+  {
+    "query": "Validate user-data schema trước khi boot thử image mới.",
+    "should_trigger": true
+  },
+  {
+    "query": "Làm template launch để CLI và autoscaler dùng cùng cấu hình agent.",
+    "should_trigger": true
+  },
+  {
+    "query": "Gộp hai bài học cloud-init trùng trong memory.",
+    "should_trigger": false
+  },
+  {
+    "query": "VM không có external gateway nên apt timeout, sửa Neutron router.",
+    "should_trigger": false
+  },
+  {
+    "query": "Xác minh 2a không SSH cài tay, lưu thời điểm cloud-init complete.",
+    "should_trigger": true
+  }
+]

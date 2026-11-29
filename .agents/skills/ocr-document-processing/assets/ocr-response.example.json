@@ -1,0 +1,7 @@
+{
+  "status": "success",
+  "worker": "ocr-worker-example",
+  "language": "vie",
+  "processing_time_ms": 1250,
+  "text": "VÍ DỤ VĂN BẢN"
+}

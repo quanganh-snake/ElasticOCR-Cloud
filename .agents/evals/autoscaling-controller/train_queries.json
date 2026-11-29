@@ -1,0 +1,50 @@
+[
+  {
+    "query": "CPU >=80% 60 giây thì thêm worker, <=20% 120 giây thì giảm, viết Python policy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tạo VM cloud-init để exporter tự chạy, không sửa controller.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết PromQL CPU query và dashboard, không quyết định scaling.",
+    "should_trigger": false
+  },
+  {
+    "query": "Nova create timeout nhưng VM vẫn sinh, làm reconcile tránh duplicate.",
+    "should_trigger": true
+  },
+  {
+    "query": "Controller đang BUILD worker mà tick tiếp lại tạo VM thứ hai, fix concurrency.",
+    "should_trigger": true
+  },
+  {
+    "query": "JMeter ramp-up để CPU lên 80%, không thay policy.",
+    "should_trigger": false
+  },
+  {
+    "query": "Nova NoValidHost vì compute service down.",
+    "should_trigger": false
+  },
+  {
+    "query": "CPU scrape mất dữ liệu làm scale-in, đổi policy fail closed.",
+    "should_trigger": true
+  },
+  {
+    "query": "HAProxy chưa add VM mới dù app và metrics healthy, sửa membership.",
+    "should_trigger": true
+  },
+  {
+    "query": "Worker IP không route từ HAProxy, sửa security group.",
+    "should_trigger": false
+  },
+  {
+    "query": "FastAPI /api/ocr cần validation ảnh upload.",
+    "should_trigger": false
+  },
+  {
+    "query": "Scale in phải drain trước delete, chọn UUID đúng pool.",
+    "should_trigger": true
+  }
+]

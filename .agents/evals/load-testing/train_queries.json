@@ -1,0 +1,50 @@
+[
+  {
+    "query": "JMeter upload ảnh OCR thật qua HAProxy để tạo CPU load.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết policy cooldown và gọi Nova create/delete khi CPU cao.",
+    "should_trigger": false
+  },
+  {
+    "query": "HAProxy backend mới chưa đăng ký, sửa controller reconcile.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết test.jmx ramp-up 20 threads rồi ramp-down qua HAProxy lab.",
+    "should_trigger": true
+  },
+  {
+    "query": "HAProxy frontend 8080 health check /health, validate config.",
+    "should_trigger": true
+  },
+  {
+    "query": "Grafana CPU query sai label instance_id.",
+    "should_trigger": false
+  },
+  {
+    "query": "Node Exporter chưa cài, chỉnh cloud-init.",
+    "should_trigger": false
+  },
+  {
+    "query": "JMeter GUI ngốn RAM, chuyển non-GUI và xuất JTL.",
+    "should_trigger": true
+  },
+  {
+    "query": "JMeter upload OCR mà CPU không tăng, kiểm fixture, busy rate và concurrency.",
+    "should_trigger": true
+  },
+  {
+    "query": "VM không route ra Internet, cấu hình Neutron.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cài DevStack trên VMware và kiểm KVM.",
+    "should_trigger": false
+  },
+  {
+    "query": "Đo p95 latency/error rate khi tăng tải, đồng bộ timestamp Grafana.",
+    "should_trigger": true
+  }
+]

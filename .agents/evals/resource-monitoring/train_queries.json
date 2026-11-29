@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Prometheus tự discover VM mới từ OpenStack API, không khai IP tĩnh.",
+    "should_trigger": true
+  },
+  {
+    "query": "Node Exporter chưa được cài khi VM boot, viết cloud-init.",
+    "should_trigger": false
+  },
+  {
+    "query": "Port 9100 timeout do security group chưa attach, sửa Neutron.",
+    "should_trigger": false
+  },
+  {
+    "query": "Target DOWN nhưng exporter đang chạy, xem lastError và discoveredLabels trước.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết PromQL tính CPU từng worker rồi trung bình đúng pool.",
+    "should_trigger": true
+  },
+  {
+    "query": "CPU đủ 80% 60s, viết policy quyết định tạo VM.",
+    "should_trigger": false
+  },
+  {
+    "query": "JMeter upload OCR nhưng tải chưa đủ để đạt ngưỡng CPU.",
+    "should_trigger": false
+  },
+  {
+    "query": "Grafana dashboard OCR không hiện VM mới, kiểm label instance_id và scrape app metrics.",
+    "should_trigger": true
+  },
+  {
+    "query": "Lọc VM unmanaged khỏi metrics autoscaler dựa vào discovery thực tế.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nova compute down nên VM không boot được.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết FastAPI /api/ocr có giới hạn kích thước ảnh.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prometheus stale sample bị hiểu thành 0, thiết kế coverage/freshness.",
+    "should_trigger": true
+  }
+]

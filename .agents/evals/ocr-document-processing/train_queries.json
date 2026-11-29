@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Tạo POST /api/ocr multipart file và language cho FastAPI.",
+    "should_trigger": true
+  },
+  {
+    "query": "OCR tiếng Việt mất dấu dù ảnh rõ, kiểm traineddata và preprocessing.",
+    "should_trigger": true
+  },
+  {
+    "query": "Trang upload cần preview và tải kết quả TXT UTF-8.",
+    "should_trigger": true
+  },
+  {
+    "query": "Chặn ảnh JPEG giả MIME và ảnh nén nhỏ nhưng pixel quá lớn.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tesseract chạy quá 30 giây, đảm bảo timeout và dọn subprocess.",
+    "should_trigger": true
+  },
+  {
+    "query": "PyTesseract có rồi nhưng báo không tìm thấy executable khi chạy app local.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết JMX upload ảnh theo 3 mức tải và so sánh p95.",
+    "should_trigger": false
+  },
+  {
+    "query": "VM mới chưa có tesseract-ocr-vie, sửa golden image.",
+    "should_trigger": false
+  },
+  {
+    "query": "Grafana hiển thị sai OCR histogram p95.",
+    "should_trigger": false
+  },
+  {
+    "query": "Nova scale-in trong lúc OCR chạy, sửa controller drain.",
+    "should_trigger": false
+  },
+  {
+    "query": "Neutron port 8000 không truy cập từ HAProxy.",
+    "should_trigger": false
+  },
+  {
+    "query": "Tổng hợp evidence OCR cho báo cáo 10–15 trang.",
+    "should_trigger": false
+  }
+]

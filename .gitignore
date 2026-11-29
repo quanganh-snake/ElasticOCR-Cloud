@@ -1,0 +1,14 @@
+.DS_Store
+*.iso
+*.qcow2
+*.vmdk
+*.ova
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/

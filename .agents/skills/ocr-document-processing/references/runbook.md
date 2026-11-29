@@ -1,0 +1,10 @@
+# OCR implementation runbook
+
+- In target Linux image, check `tesseract --version`, `tesseract --list-langs` and availability of `vie` and `eng`. Ubuntu package candidates: `tesseract-ocr`, `tesseract-ocr-vie`, `tesseract-ocr-eng`; verify package names/version in selected release before installing. Use venv with pinned FastAPI, multipart parser, PyTesseract, Pillow, OpenCV headless if necessary and Prometheus client. Do not use Docker or external API as substitute for OpenStack workers.
+- Run one permitted local fixture with `tesseract <fixture.png> stdout -l vie` (replace placeholder, no personal data). Test preprocessing variants against expected text; keep simplest reliable path. Set bounded image dimensions and OMP thread limit after pilot; verify timeout and subprocess cleanup against installed PyTesseract version.
+- Validate multipart request before OCR, reject unsupported formats or language. Stream cap, inspect magic/decode dimensions, close file objects and delete temporary files in finally. Never construct paths from filename. Enforce concurrency before processing and return busy response instead of growing an unbounded queue.
+- Keep health checks cheap and independent of OCR load. App metrics use finite outcomes and a truthful in-flight gauge; ensure single process or correct multiprocess aggregation. Read `.agents/context/ocr-workload.md` for shared contracts.
+- Example request after app exists: `curl -f -F 'file=@fixture.png;type=image/png' -F 'language=vie' http://<lab-host>:8080/api/ocr`. Replace host; use lab only. Verify JSON schema and expected text, worker identity, then tests with corrupt/oversize/timeout. UI uses textContent and safe UTF-8 download.
+- Evidence: fixture hash, language, expected/actual normalized match, engine+traineddata version, host/worker resources, tests. Do not save documents/results containing PII in evidence or memory.
+
+Docs: https://tesseract-ocr.github.io/tessdoc/ ; https://github.com/madmaze/pytesseract ; https://fastapi.tiangolo.com/tutorial/request-files/ ; https://pillow.readthedocs.io/ ; https://docs.opencv.org/ .

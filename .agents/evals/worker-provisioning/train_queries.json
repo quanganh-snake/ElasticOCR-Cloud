@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Tạo VM từ Horizon mà không paste script, agent phải tự chạy ngay lần boot.",
+    "should_trigger": true
+  },
+  {
+    "query": "Exporter healthy tại guest nhưng container Prometheus không route tới worker.",
+    "should_trigger": false
+  },
+  {
+    "query": "Target UP mà metric CPU không đúng, sửa PromQL.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết cloud-init.yaml cài FastAPI, Tesseract vie/eng và node_exporter cho worker.small.",
+    "should_trigger": true
+  },
+  {
+    "query": "VM ACTIVE nhưng cloud-init status error, kiểm journalctl cloud-final.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nova báo NoValidHost trước khi guest boot.",
+    "should_trigger": false
+  },
+  {
+    "query": "Scale out tạo VM trùng do API timeout, sửa controller.",
+    "should_trigger": false
+  },
+  {
+    "query": "Tạo golden image Ubuntu 24.04 sạch credentials, có agent tự start.",
+    "should_trigger": true
+  },
+  {
+    "query": "Node Exporter chạy lần đầu nhưng reboot mất, sửa systemd enable.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết JMeter thread group cho workload đã chạy.",
+    "should_trigger": false
+  },
+  {
+    "query": "Thay dashboard CPU unit thành percent.",
+    "should_trigger": false
+  },
+  {
+    "query": "Làm bootstrap idempotent khi package install bị gián đoạn.",
+    "should_trigger": true
+  }
+]
