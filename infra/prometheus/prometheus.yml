@@ -1,0 +1,81 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    lab: elasticocr-amd64
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [127.0.0.1:9090]
+
+  - job_name: elasticocr-node
+    openstack_sd_configs:
+      - role: instance
+        identity_endpoint: __ELASTICOCR_AUTH_URL__
+        username: __ELASTICOCR_USERNAME__
+        password: __ELASTICOCR_PASSWORD__
+        domain_name: __ELASTICOCR_USER_DOMAIN__
+        project_name: __ELASTICOCR_PROJECT_NAME__
+        region: __ELASTICOCR_REGION__
+        port: 9100
+        refresh_interval: 30s
+    relabel_configs:
+      - source_labels: [__meta_openstack_instance_status]
+        regex: ACTIVE
+        action: keep
+      - source_labels: [__meta_openstack_project_id]
+        regex: __ELASTICOCR_PROJECT_ID__
+        action: keep
+      - source_labels: [__meta_openstack_tag_elasticocr_managed]
+        regex: "true"
+        action: keep
+      - source_labels: [__meta_openstack_tag_elasticocr_pool]
+        regex: elasticocr-workers
+        action: keep
+      - source_labels: [__meta_openstack_public_ip]
+        regex: (.+)
+        action: keep
+      - source_labels: [__meta_openstack_public_ip]
+        target_label: __address__
+        replacement: $1:9100
+      - source_labels: [__meta_openstack_instance_id]
+        target_label: instance_id
+      - source_labels: [__meta_openstack_instance_name]
+        target_label: instance_name
+
+  - job_name: elasticocr-app
+    metrics_path: /metrics
+    openstack_sd_configs:
+      - role: instance
+        identity_endpoint: __ELASTICOCR_AUTH_URL__
+        username: __ELASTICOCR_USERNAME__
+        password: __ELASTICOCR_PASSWORD__
+        domain_name: __ELASTICOCR_USER_DOMAIN__
+        project_name: __ELASTICOCR_PROJECT_NAME__
+        region: __ELASTICOCR_REGION__
+        port: 8000
+        refresh_interval: 30s
+    relabel_configs:
+      - source_labels: [__meta_openstack_instance_status]
+        regex: ACTIVE
+        action: keep
+      - source_labels: [__meta_openstack_project_id]
+        regex: __ELASTICOCR_PROJECT_ID__
+        action: keep
+      - source_labels: [__meta_openstack_tag_elasticocr_managed]
+        regex: "true"
+        action: keep
+      - source_labels: [__meta_openstack_tag_elasticocr_pool]
+        regex: elasticocr-workers
+        action: keep
+      - source_labels: [__meta_openstack_public_ip]
+        regex: (.+)
+        action: keep
+      - source_labels: [__meta_openstack_public_ip]
+        target_label: __address__
+        replacement: $1:8000
+      - source_labels: [__meta_openstack_instance_id]
+        target_label: instance_id
+      - source_labels: [__meta_openstack_instance_name]
+        target_label: instance_name

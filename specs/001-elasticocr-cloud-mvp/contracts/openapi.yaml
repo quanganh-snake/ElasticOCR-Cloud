@@ -1,0 +1,189 @@
+openapi: 3.1.0
+info:
+  title: ElasticOCR Worker API
+  version: 1.0.0
+  description: Contract for a single OCR worker behind the lab load balancer.
+paths:
+  /:
+    get:
+      operationId: uploadPage
+      responses:
+        "200":
+          description: Same-origin upload UI and TXT download.
+  /health:
+    get:
+      operationId: engineHealth
+      responses:
+        "200":
+          description: Worker and configured OCR language data available.
+        "503":
+          description: Worker or OCR engine unavailable.
+  /instance:
+    get:
+      operationId: instance
+      responses:
+        "200":
+          description: Worker hostname or configured identity.
+  /metrics:
+    get:
+      operationId: metrics
+      responses:
+        "200":
+          description: Internal-only Prometheus worker metrics.
+  /healthz:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Process is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /readyz:
+    get:
+      operationId: readiness
+      responses:
+        "200":
+          description: Worker can accept OCR requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: Worker is starting, draining, or unhealthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/ocr:
+    post:
+      operationId: recognizeDocument
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Non-empty PNG or JPEG, at most 5 MiB and 12 megapixels.
+                language:
+                  type: string
+                  default: vie
+                  enum: [vie, eng]
+      responses:
+        "200":
+          description: OCR completed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OCRResult"
+        "400":
+          description: Empty, corrupt, or invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: Unsupported media type.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: File exceeds configured size limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Worker concurrency limit reached.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "504":
+          description: OCR exceeded its processing deadline.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status, worker_id, inflight]
+      properties:
+        status:
+          type: string
+          enum: [healthy, ready]
+        worker_id:
+          type: string
+          minLength: 1
+        inflight:
+          type: integer
+          minimum: 0
+    OCRResult:
+      type: object
+      required: [status, request_id, worker, worker_id, language, text, processing_time_ms, duration_ms]
+      properties:
+        status:
+          const: success
+        request_id:
+          type: string
+          format: uuid
+        worker_id:
+          type: string
+          minLength: 1
+        worker:
+          type: string
+          minLength: 1
+        text:
+          type: string
+        language:
+          type: string
+          enum: [vie, eng]
+        processing_time_ms:
+          type: integer
+          minimum: 0
+        duration_ms:
+          type: integer
+          minimum: 0
+    Error:
+      type: object
+      required: [status, request_id, error]
+      properties:
+        status:
+          const: error
+        request_id:
+          type: string
+          format: uuid
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_file
+                - unsupported_media_type
+                - file_too_large
+                - image_too_large
+                - unsupported_language
+                - busy
+                - timed_out
+                - not_ready
+                - ocr_unavailable
+                - internal_error
+            message:
+              type: string
+              minLength: 1

@@ -1,0 +1,30 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #172b42; background: #f2f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.workspace { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 80px; }
+.heading { margin-bottom: 32px; }
+.eyebrow { font-weight: 800; letter-spacing: .14em; color: #126a85; font-size: .75rem; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); letter-spacing: -.045em; margin: 8px 0; }
+h2 { font-size: 1.25rem; margin: 0 0 24px; }
+p { line-height: 1.55; }
+.heading p { max-width: 640px; margin: 0; color: #4c6173; }
+.columns { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { background: #fff; border: 1px solid #d8e3eb; border-radius: 16px; padding: 28px; box-shadow: 0 8px 36px #2039500d; }
+form { display: grid; gap: 12px; }
+label { font-weight: 650; }
+input, select, button { font: inherit; }
+input[type="file"], select { width: 100%; padding: 11px; border: 1px solid #aabfcc; border-radius: 8px; background: #fff; }
+.file-details { color: #4c6173; overflow-wrap: anywhere; font-size: .875rem; margin: 0 0 14px; }
+button { border: 0; border-radius: 8px; cursor: pointer; padding: 12px 18px; font-weight: 700; }
+button[type="submit"] { background: #0e6279; color: #fff; margin-top: 12px; }
+button[type="submit"]:hover:not(:disabled) { background: #09485c; }
+button:focus-visible, input:focus-visible, select:focus-visible, pre:focus-visible { outline: 3px solid #f39b25; outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.privacy-note { font-size: .82rem; color: #4c6173; margin: 24px 0 0; }
+.result-heading { display: flex; gap: 16px; justify-content: space-between; align-items: start; }
+.result-heading h2 { margin-bottom: 8px; }
+.download { background: #e4f2f5; color: #084e63; white-space: nowrap; }
+.download:hover:not(:disabled) { background: #cce6ec; }
+.status { color: #435b6d; font-size: .875rem; margin: 8px 0 18px; min-height: 1.4em; }
+pre { font: 1rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 270px; max-height: 65vh; overflow: auto; background: #f5f8fa; border: 1px solid #e2eaf0; border-radius: 8px; padding: 20px; margin: 0; }
+@media (max-width: 700px) { .workspace { padding-top: 32px; } .columns { grid-template-columns: 1fr; } .panel { padding: 20px; } }

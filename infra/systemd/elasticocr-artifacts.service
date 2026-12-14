@@ -1,0 +1,21 @@
+[Unit]
+Description=ElasticOCR internal artifact server
+After=network-online.target elasticocr-br-ex.service
+Wants=network-online.target elasticocr-br-ex.service
+
+[Service]
+Type=simple
+User=stack
+Group=stack
+WorkingDirectory=/opt/stack/elasticocr-artifacts
+ExecStart=/usr/bin/python3 -m http.server 8090 --bind 172.24.4.1
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=/opt/stack/elasticocr-artifacts
+
+[Install]
+WantedBy=multi-user.target

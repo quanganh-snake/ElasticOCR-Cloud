@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+clouds.yaml
+secure.yaml
+configs/*.local.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Infrastructure artifacts and user data
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.jtl
+results/
+artifacts/
+uploads/
+tmp/
+
+# Generated/private agent state
+.agents/
+.codex/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

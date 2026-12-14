@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ElasticOCR experiment run manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "mode", "fixture", "load_profile", "deployment", "artifacts"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["fixed", "elastic"]},
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "mime", "language"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "mime": {"enum": ["image/png", "image/jpeg"]},
+        "language": {"type": "string", "minLength": 1}
+      }
+    },
+    "load_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["threads", "ramp_seconds", "duration_seconds", "connect_timeout_ms", "response_timeout_ms", "host", "port"],
+      "properties": {
+        "threads": {"type": "integer", "minimum": 1},
+        "ramp_seconds": {"type": "integer", "minimum": 0},
+        "duration_seconds": {"type": "integer", "minimum": 1},
+        "connect_timeout_ms": {"type": "integer", "minimum": 1},
+        "response_timeout_ms": {"type": "integer", "minimum": 1},
+        "host": {"type": "string", "minLength": 1},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535}
+      }
+    },
+    "deployment": {
+      "type": "object", "additionalProperties": true,
+      "required": ["commit", "image_checksum", "policy", "worker_limit", "environment"],
+      "properties": {
+        "commit": {"type": "string", "minLength": 1},
+        "image_checksum": {"type": "string", "minLength": 1},
+        "policy": {"type": "object"},
+        "worker_limit": {"type": "integer", "minimum": 1},
+        "environment": {"type": "string", "minLength": 1}
+      }
+    },
+    "artifacts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["jtl", "metrics", "events"],
+      "properties": {
+        "jtl": {"type": "string", "minLength": 1},
+        "metrics": {"type": "string", "minLength": 1},
+        "events": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

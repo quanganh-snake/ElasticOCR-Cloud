@@ -1,0 +1,15 @@
+[Unit]
+Description=Restore DevStack external bridge address
+After=network-online.target openvswitch-switch.service
+Wants=network-online.target
+Requires=openvswitch-switch.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ip link set dev br-ex up
+ExecStart=/usr/sbin/ip address replace 172.24.4.1/24 dev br-ex
+ExecStart=/bin/sh -c '/usr/sbin/iptables -t nat -C POSTROUTING -s 172.24.4.0/24 -o enp0s18 -j MASQUERADE || /usr/sbin/iptables -t nat -A POSTROUTING -s 172.24.4.0/24 -o enp0s18 -j MASQUERADE'
+
+[Install]
+WantedBy=multi-user.target

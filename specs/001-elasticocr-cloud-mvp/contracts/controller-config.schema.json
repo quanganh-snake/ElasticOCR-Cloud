@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elasticocr.local/schemas/controller-config.schema.json",
+  "title": "ElasticOCR Controller Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode", "pool", "policy", "metrics", "load_balancer"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["observe", "elastic"]
+    },
+    "pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "min_workers", "max_workers", "image", "flavor", "network", "security_group", "key_name"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "min_workers": {"type": "integer", "minimum": 1, "maximum": 3},
+        "max_workers": {"type": "integer", "minimum": 1, "maximum": 3},
+        "image": {"type": "string", "minLength": 1},
+        "flavor": {"type": "string", "minLength": 1},
+        "network": {"type": "string", "minLength": 1},
+        "security_group": {"type": "string", "minLength": 1},
+        "key_name": {"type": "string", "minLength": 1},
+        "proxy_url": {"type": "string", "format": "uri"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["high_cpu_percent", "low_cpu_percent", "high_window_seconds", "low_window_seconds", "cooldown_seconds", "max_metric_age_seconds", "min_coverage"],
+      "properties": {
+        "high_cpu_percent": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+        "low_cpu_percent": {"type": "number", "minimum": 0, "exclusiveMaximum": 100},
+        "high_window_seconds": {"type": "integer", "minimum": 1},
+        "low_window_seconds": {"type": "integer", "minimum": 1},
+        "cooldown_seconds": {"type": "integer", "minimum": 1},
+        "max_metric_age_seconds": {"type": "integer", "minimum": 1},
+        "min_coverage": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_url", "query_timeout_seconds"],
+      "properties": {
+        "base_url": {"type": "string", "format": "uri"},
+        "query_timeout_seconds": {"type": "integer", "minimum": 1}
+      }
+    },
+    "load_balancer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime_socket", "backend", "slot_prefix"],
+      "properties": {
+        "runtime_socket": {"type": "string", "minLength": 1},
+        "backend": {"type": "string", "minLength": 1},
+        "slot_prefix": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+[Unit]
+Description=ElasticOCR single-controller pool reconciler
+After=network-online.target prometheus.service haproxy.service
+Wants=network-online.target
+Requires=haproxy.service
+
+[Service]
+Type=simple
+User=elasticocr-controller
+Group=elasticocr-controller
+Environment=OS_CLOUD=elasticocr-controller
+Environment=OS_CLIENT_CONFIG_FILE=/etc/elasticocr-controller/clouds.yaml
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/elasticocr-controller/venv/bin/elasticocr-controller --config /etc/elasticocr-controller/config.yaml --state /var/lib/elasticocr-controller/state.json --user-data /opt/elasticocr-controller/ocr-worker.yaml
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=90s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/elasticocr-controller
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

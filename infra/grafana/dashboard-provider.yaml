@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: ElasticOCR
+    orgId: 1
+    folder: ElasticOCR
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards/elasticocr

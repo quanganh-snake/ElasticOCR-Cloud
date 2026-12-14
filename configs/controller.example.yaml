@@ -1,0 +1,26 @@
+mode: observe
+pool:
+  id: elasticocr-workers
+  min_workers: 1
+  max_workers: 3
+  image: ubuntu-noble-amd64
+  flavor: ocr.small
+  network: private
+  security_group: ocr-workers
+  key_name: ocr-key
+  proxy_url: http://172.24.4.1:8888
+policy:
+  high_cpu_percent: 80
+  low_cpu_percent: 20
+  high_window_seconds: 60
+  low_window_seconds: 120
+  cooldown_seconds: 180
+  max_metric_age_seconds: 30
+  min_coverage: 1.0
+metrics:
+  base_url: http://127.0.0.1:9090
+  query_timeout_seconds: 10
+load_balancer:
+  runtime_socket: /run/haproxy/admin.sock
+  backend: ocr_workers
+  slot_prefix: worker

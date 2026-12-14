@@ -1,0 +1,11 @@
+fixtures:
+  - path: tests/fixtures/elasticocr-vie-eng.png
+    content_type: image/png
+    language: vie
+    expected_substrings: ["ElasticOCR", "Xin chao", "Hello"]
+    sha256: 4944519b846ed49eb430b45a24a54a1c18337ba085cd0ff3f5392065012af8ff
+  - path: tests/fixtures/elasticocr-vie-eng.jpg
+    content_type: image/jpeg
+    language: vie
+    expected_substrings: ["ElasticOCR", "Xin chao", "Hello"]
+    sha256: 29cbfc373171d18822ffdc1b04b3f8234f3b1340034f78fe530b2c9abb4dbce8

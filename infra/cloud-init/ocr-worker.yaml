@@ -1,0 +1,73 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+apt:
+  http_proxy: http://172.24.4.1:8888
+  https_proxy: http://172.24.4.1:8888
+packages:
+  - ca-certificates
+  - curl
+  - python3-venv
+  - prometheus-node-exporter
+  - tesseract-ocr
+  - tesseract-ocr-eng
+  - tesseract-ocr-vie
+users:
+  - default
+  - name: elasticocr
+    system: true
+    shell: /usr/sbin/nologin
+    homedir: /var/lib/elasticocr
+write_files:
+  - path: /etc/elasticocr/worker.env
+    owner: root:elasticocr
+    permissions: "0640"
+    content: |
+      ELASTICOCR_HOST=0.0.0.0
+      ELASTICOCR_PORT=8000
+      ELASTICOCR_MAX_FILE_BYTES=5242880
+      ELASTICOCR_MAX_CONCURRENCY=1
+      ELASTICOCR_OCR_TIMEOUT_SECONDS=30
+      ELASTICOCR_LANGUAGES=vie,eng
+      ELASTICOCR_TEMP_DIR=/var/lib/elasticocr/tmp
+      HTTP_PROXY=http://172.24.4.1:8888
+      HTTPS_PROXY=http://172.24.4.1:8888
+      NO_PROXY=127.0.0.1,localhost,169.254.169.254,10.0.0.0/8,172.24.4.0/24
+      http_proxy=http://172.24.4.1:8888
+      https_proxy=http://172.24.4.1:8888
+      no_proxy=127.0.0.1,localhost,169.254.169.254,10.0.0.0/8,172.24.4.0/24
+  - path: /usr/local/sbin/elasticocr-set-identity
+    owner: root:root
+    permissions: "0700"
+    content: |
+      #!/usr/bin/python3
+      import json
+      import urllib.request
+      from pathlib import Path
+      from uuid import UUID
+
+      opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+      with opener.open("http://169.254.169.254/openstack/latest/meta_data.json", timeout=10) as response:
+          instance_id = str(UUID(json.load(response)["uuid"]))
+      with Path("/etc/elasticocr/worker.env").open("a", encoding="utf-8") as config:
+          config.write(f"ELASTICOCR_WORKER_ID={instance_id}\n")
+runcmd:
+  - [mkdir, -p, /opt/elasticocr, /var/lib/elasticocr/tmp]
+  - [chown, -R, elasticocr:elasticocr, /var/lib/elasticocr]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.whl, http://172.24.4.1:8090/elasticocr-worker.whl]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.whl.sha256, http://172.24.4.1:8090/elasticocr-worker.whl.sha256]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.service, http://172.24.4.1:8090/elasticocr-worker.service]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.service.sha256, http://172.24.4.1:8090/elasticocr-worker.service.sha256]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.requirements, http://172.24.4.1:8090/elasticocr-worker.requirements]
+  - [curl, --noproxy, "*", -fsSLo, /tmp/elasticocr-worker.requirements.sha256, http://172.24.4.1:8090/elasticocr-worker.requirements.sha256]
+  - [bash, -lc, "cd /tmp && sha256sum -c elasticocr-worker.whl.sha256"]
+  - [bash, -lc, "cd /tmp && sha256sum -c elasticocr-worker.service.sha256"]
+  - [bash, -lc, "cd /tmp && sha256sum -c elasticocr-worker.requirements.sha256"]
+  - [install, -o, root, -g, root, -m, "0644", /tmp/elasticocr-worker.service, /etc/systemd/system/elasticocr-worker.service]
+  - [/usr/local/sbin/elasticocr-set-identity]
+  - [python3, -m, venv, /opt/elasticocr/venv]
+  - [bash, -lc, "set -a; source /etc/elasticocr/worker.env; set +a; /opt/elasticocr/venv/bin/pip install --no-cache-dir --proxy \"$HTTPS_PROXY\" --require-hashes -r /tmp/elasticocr-worker.requirements && /opt/elasticocr/venv/bin/pip install --no-cache-dir --no-deps /tmp/elasticocr-worker.whl"]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, prometheus-node-exporter, elasticocr-worker]
+  - [bash, -lc, "rm -f /tmp/elasticocr-worker.whl /tmp/elasticocr-worker.whl.sha256 /tmp/elasticocr-worker.service /tmp/elasticocr-worker.service.sha256 /tmp/elasticocr-worker.requirements /tmp/elasticocr-worker.requirements.sha256"]
+final_message: "ElasticOCR worker provisioning completed"

@@ -1,0 +1,58 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Ready Workers",
+      "id": 1,
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(elasticocr_ready)", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Inflight Requests",
+      "id": 2,
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "targets": [{"expr": "sum(elasticocr_inflight_requests)", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "OCR Throughput",
+      "id": 3,
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6},
+      "targets": [{"expr": "sum by (outcome) (rate(elasticocr_requests_total[1m]))", "legendFormat": "{{outcome}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "OCR p95 Latency",
+      "id": 4,
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(elasticocr_request_duration_seconds_bucket[5m])))", "legendFormat": "p95", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker CPU",
+      "id": 5,
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 14},
+      "targets": [{"expr": "100 - (avg by (instance_id) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100)", "legendFormat": "{{instance_id}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker Memory",
+      "id": 6,
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 14},
+      "targets": [{"expr": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)", "legendFormat": "{{instance_id}}", "refId": "A"}]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 40,
+  "tags": ["elasticocr", "openstack", "lab-amd64"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "timezone": "browser",
+  "title": "ElasticOCR Cloud",
+  "uid": "elasticocr-cloud",
+  "version": 1
+}

@@ -1,0 +1,38 @@
+profile: lab-amd64
+captured_at: '2026-12-14'
+source: docs/deployment-manifest.example.yaml
+local_checks:
+  python_suite: 80 passed; 4 skipped (JMeter, OpenStack inventory, Prometheus lab, HAProxy Unix socket)
+  experiment_suite: included in python_suite
+  lint: Ruff passed; mypy Linux target passed
+  shell: bash syntax and ShellCheck passed on deployment/smoke scripts
+  config: YAML/JSON parse passed; native OpenStack SD auth rendering parsed for two jobs
+  secret_scan: gitleaks pre-commit passed on deployment files
+  worker_entrypoint: 'local HTTP 127.0.0.1:8766: / 200, /health 200 with eng configured, /instance 200, /metrics/ 200, OCR eng 200, corrupt 400, oversized 413; exact /metrics 200 verified with TestClient after route change; vie traineddata unavailable locally'
+  worker_requirements: pip --dry-run --require-hashes passed on Windows Python 3.12; Ubuntu install unverified
+lab_reachability:
+  documented_alias: 'elasticocr-acer did not resolve'
+  vm_ip: 'HTTP 192.168.233.128 timed out'
+  private_ip: 'HTTP 172.24.4.1:8080 timed out'
+  local_missing_binaries: [haproxy, promtool, jmeter]
+  browser_visual_check: headless Chrome desktop/mobile preview and simulated lifecycle panel observed
+  demo_simulation: '2,045,477-byte PNG OCR succeeded locally and via public tunnel; browser observed simulated POST/GET/DELETE, 1-to-2-to-1 READY, then reset; no Nova VM created'
+gates:
+  infrastructure:
+    status: unverified
+    reason: No accessible Ubuntu/OpenStack lab from this workstation session.
+  worker_provisioning:
+    status: unverified
+    reason: Requires Nova instance creation and cloud-init logs from lab.
+  observability_routing:
+    status: unverified
+    reason: No reachable lab endpoint; /readyz at 172.24.4.1:8080 timed out.
+  autoscaling:
+    status: unverified
+    reason: Real Nova inventory and scaling event evidence not available.
+  fixed_vs_elastic:
+    status: unverified
+    reason: No real fixed/elastic JTL or Prometheus timeline captured.
+  browser_distributed_demo:
+    status: unverified
+    reason: Requires accessible lab URL and two clients with real Nova 1-to-2-to-1 inventory.

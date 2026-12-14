@@ -1,0 +1,30 @@
+profile: lab-amd64
+captured_at: "2026-12-13T00:00:00+07:00"
+windows:
+  edition: Windows 10 Pro
+  build: "19045"
+vmware:
+  version: "17.6.4"
+  vmx: D:/VMs/ElasticOCR/elasticocr-amd64/elasticocr-amd64.vmx
+ubuntu_host:
+  release: "24.04"
+  architecture: x86_64
+  vcpus: 6
+  memory_gib: 20
+  root_gib: 145
+openstack:
+  release: "2025.2"
+  devstack_commit: 92e864aa017f61e911a8ce3976e828fa5b750ded
+  image:
+    name: ubuntu-noble-amd64
+    sha256: 04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94
+  flavor: ocr.small
+  network: private
+  security_group: ocr-workers
+  keypair: ocr-key
+egress:
+  proxy: http://172.24.4.1:8888
+  direct_tls_supported: false
+secrets:
+  source: external-file-with-mode-0600
+  committed: false
