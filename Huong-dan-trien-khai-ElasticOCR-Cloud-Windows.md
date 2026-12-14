@@ -195,7 +195,7 @@ Nếu repo private, dùng SSH key riêng hoặc xác thực Git phù hợp; khô
 
 Duy trì `.gitignore` cho `.env`, `clouds.yaml` chứa secret, `*.pem`, `*.iso`, `*.img`, `*.qcow2`, `*.vmdk`, `.venv/`, dataset cá nhân, output OCR, kết quả test dung lượng lớn. `.gitattributes`: `*.sh text eol=lf`, `*.yaml text eol=lf`. Chỉ lưu template cấu hình, không lưu credential và không dùng path tuyệt đối Mac trong source.
 
-**PASS:** SSH ổn định, Ubuntu có Internet, clone đúng commit; có đủ Worker, cloud-init, Controller và runbook `docs/operations.md`. Không chặn tiến độ vì `AGENTS.md` hay `memory/` của bản hướng dẫn cũ không có trong repo.
+**PASS:** SSH ổn định, Ubuntu có Internet, clone đúng commit; có đủ Worker, cloud-init, Controller và runbook `docs/operations.md`. Đọc `AGENTS.md` và context `.agents/` để biết thiết kế ban đầu, nhưng dùng code/config và bằng chứng mới nhất làm nguồn triển khai.
 
 ## 5. Giai đoạn 4 — Cài đặt DevStack All-in-One
 
@@ -419,7 +419,7 @@ scripts/smoke-elasticocr.sh                   # kiểm tra OCR/discovery
 specs/001-elasticocr-cloud-mvp/contracts/openapi.yaml
 ```
 
-Python 3.12, FastAPI/Uvicorn, Pillow, Tesseract/PyTesseract và prometheus-client; dùng virtualenv và lock đã commit, không `sudo pip`. Các file `.agents/context/ocr-workload.md`, `.agents/context/contracts.md` và skill `ocr-document-processing`/`worker-provisioning` nêu trong bản hướng dẫn cũ không có trong repository này; không cần tạo chúng để chạy ứng dụng.
+Python 3.12, FastAPI/Uvicorn, Pillow, Tesseract/PyTesseract và prometheus-client; dùng virtualenv và lock đã commit, không `sudo pip`. `.agents/context/ocr-workload.md`, `.agents/context/contracts.md` và các skill `ocr-document-processing`/`worker-provisioning` là baseline thiết kế được giữ từ remote; nếu metadata `autoscale_pool` hoặc health check `/health` trong baseline khác code hiện hành, ưu tiên `infra/`, `configs/` và OpenAPI versioned của ứng dụng.
 
 | API | Chức năng |
 |---|---|
@@ -767,7 +767,7 @@ Nếu chủ động muốn tháo DevStack, backup trước. `./unstack.sh` dừn
 - Docker Engine/Compose/Buildx là tùy chọn hỗ trợ dev, không phải prerequisite của runbook native này. Nếu dùng Docker trên Ubuntu, cài theo [15], kiểm tra iptables/Neutron trước khi chuyển dịch vụ; build native trên mỗi máy hoặc multiarch có kiểm chứng. Không cần Docker Desktop hoặc registry trả phí. Không dùng Docker để giả lập VM nghiệm thu.
 - Sau khi có remote và scripts thật, Windows clone/pull bằng Git; Ubuntu clone/pull và deploy cùng commit. Không copy VMDK từ Mac. Không mang file secret từ máy này sang máy khác qua Git. Ghi commit, branch DevStack, package versions, cloud image SHA256 và profile vào manifest triển khai.
 - Lưu dữ liệu OCR tạm trong Worker và trả JSON/TXT cho người dùng trong MVP. Swift/PostgreSQL và queue xử lý tài liệu chỉ bổ sung khi yêu cầu cốt lõi đã PASS; dữ liệu lâu dài phải nằm ngoài pool Worker bị thu hồi.
-- Cuối mỗi phiên, ghi kết quả và giới hạn nghiệm thu vào `docs/deployment-manifest.yaml` hoặc báo cáo; chỉ lưu thông tin không nhạy cảm, không đưa credential, OCR text hay log thô vào Git. Không yêu cầu `AGENTS.md`/`memory/` vì các đường dẫn đó không tồn tại trong repository hiện tại.
+- Cuối mỗi phiên, theo `AGENTS.md` quét bài học trong `memory/` và chỉ thêm phát hiện mới đã kiểm chứng; ghi kết quả và giới hạn nghiệm thu vào `docs/deployment-manifest.yaml` hoặc báo cáo. Không đưa credential, OCR text hay log thô vào Git/memory.
 
 ## 16. Nguồn tham khảo chính thức
 
@@ -789,7 +789,7 @@ Nguồn dùng để xây dựng runbook; cấu hình được version hóa nằm
 14. Eclipse Temurin: https://adoptium.net/ ; Microsoft Windows 10 lifecycle: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro
 15. Docker Engine Ubuntu: https://docs.docker.com/engine/install/ubuntu/
 16. Tesseract: https://tesseract-ocr.github.io/ ; PyTesseract: https://github.com/madmaze/pytesseract ; FastAPI uploads: https://fastapi.tiangolo.com/tutorial/request-files/
-17. Hợp đồng triển khai nội bộ hiện hành: `specs/001-elasticocr-cloud-mvp/contracts/openapi.yaml`, `docs/operations.md`, `docs/demo-setup.md`, `docs/deployment-manifest.yaml`; ZIP Agent Skills và các file `.agents/context/*` được đề cập trong bản nháp không có trong repository này.
+17. Hợp đồng triển khai hiện hành: `specs/001-elasticocr-cloud-mvp/contracts/openapi.yaml`, `docs/operations.md`, `docs/demo-setup.md`, `docs/deployment-manifest.yaml`; baseline và kỹ năng nhóm ở `AGENTS.md`, `.agents/context/` và `.agents/skills/` (đối chiếu với code trước khi áp dụng).
 
 ## 17. Những quyết định và giới hạn cần xác nhận
 

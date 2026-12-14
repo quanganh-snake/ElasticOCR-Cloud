@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Viết bảng kết quả PASS/FAIL/NOT RUN từ log và screenshot đã có.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tạo JMeter JMX riêng cho endpoint OCR multipart.",
+    "should_trigger": false
+  },
+  {
+    "query": "Gộp lessons trùng trong memory theo tuần.",
+    "should_trigger": false
+  },
+  {
+    "query": "Chuẩn bị demo offline fallback và ghi rõ giới hạn nếu cloud chưa chạy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Kiểm tra nguồn code/thư viện tham khảo và không paste code vào báo cáo.",
+    "should_trigger": true
+  },
+  {
+    "query": "Cài Ubuntu/DevStack trên cloud-host.",
+    "should_trigger": false
+  },
+  {
+    "query": "Sửa Nova SDK delete_server retry.",
+    "should_trigger": false
+  },
+  {
+    "query": "Test cross-module regression: VM mới có metrics và nhận traffic trước khi scale-in.",
+    "should_trigger": true
+  }
+]

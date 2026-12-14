@@ -1,0 +1,50 @@
+[
+  {
+    "query": "VM Ubuntu không curl được Internet dù Nova ACTIVE, kiểm router NAT giúp.",
+    "should_trigger": true
+  },
+  {
+    "query": "Cloud-init không chạy script cài app, VM đã ra Internet.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prometheus target UP nhưng query CPU trả NaN, sửa metric.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prometheus Docker trên cloud-host không tới fixed IP worker:9100, chẩn đoán route.",
+    "should_trigger": true
+  },
+  {
+    "query": "Từ win10 truy cập Horizon không được, kiểm VMware NAT host-only và firewall.",
+    "should_trigger": true
+  },
+  {
+    "query": "HAProxy có kết nối worker nhưng trả 503 do /health báo lỗi app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cài DevStack release và kiểm /dev/kvm trước khi tạo mạng.",
+    "should_trigger": false
+  },
+  {
+    "query": "Thiết kế tenant subnet/router không trùng VMware subnet.",
+    "should_trigger": true
+  },
+  {
+    "query": "Chỉ mở port 8000 cho HAProxy và 9100 cho monitor qua security group.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nova NoValidHost do Placement thiếu allocation.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết logic chọn VM cần xóa sau drain.",
+    "should_trigger": false
+  },
+  {
+    "query": "VM ping IP được nhưng getent hosts thất bại, tìm DNS.",
+    "should_trigger": true
+  }
+]

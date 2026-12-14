@@ -1,0 +1,16 @@
+# Proposed defaults; not a deployed policy.
+autoscaling:
+  min_instances: 1
+  initial_instances: 1
+  max_instances: 3
+  scale_out:
+    cpu_threshold: 80
+    duration_seconds: 60
+    adjustment: 1
+  scale_in:
+    cpu_threshold: 20
+    duration_seconds: 120
+    adjustment: -1
+  cooldown_seconds: 120
+  check_interval_seconds: 15
+  fail_closed_on_missing_metrics: true

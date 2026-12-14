@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Request chỉ tới một worker dù cả hai healthy và registered, kiểm balance.",
+    "should_trigger": true
+  },
+  {
+    "query": "Đánh giá PASS 1a–3b dựa trên evidence sẵn có.",
+    "should_trigger": false
+  },
+  {
+    "query": "Lưu bài học JMeter đã xác nhận vào memory.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kiểm tra worker identity trong response OCR để xác nhận phân phối giữa VM.",
+    "should_trigger": true
+  },
+  {
+    "query": "Pilot workload cho laptop 32GB, giới hạn để tránh host swap.",
+    "should_trigger": true
+  },
+  {
+    "query": "Scale-in drain trước delete VM, sửa lifecycle controller.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prometheus discovery không tự xuất hiện VM.",
+    "should_trigger": false
+  },
+  {
+    "query": "Thiết kế test tải giữ đủ thời gian để thấy scale-out rồi giảm tải.",
+    "should_trigger": true
+  }
+]

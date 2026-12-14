@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Lập checklist nghiệm thu toàn bộ 1a–3b theo Project_details.pdf.",
+    "should_trigger": true
+  },
+  {
+    "query": "Sửa lỗi /dev/kvm không tồn tại trong Ubuntu guest.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết hàm Python policy pure decision với fake clock.",
+    "should_trigger": false
+  },
+  {
+    "query": "Chuẩn bị kịch bản demo bảo vệ 1→2→3→2→1 và evidence từng bước.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết báo cáo 10-15 trang, chia 5 thành viên và hướng dẫn cài chạy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Chỉnh cloud-init để systemd restart app khi boot.",
+    "should_trigger": false
+  },
+  {
+    "query": "Tạo PromQL query RAM usage trong Grafana.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review project đã đáp ứng đủ rubric 30/40/30 chưa, có gì chưa chạy?",
+    "should_trigger": true
+  },
+  {
+    "query": "Tích hợp Prometheus, autoscaler, HAProxy và JMeter; lập E2E test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Chỉnh HAProxy frontend timeout.",
+    "should_trigger": false
+  },
+  {
+    "query": "Sửa Neutron security group cho port 9100.",
+    "should_trigger": false
+  },
+  {
+    "query": "Lập timeline Nova UUID, Grafana, JTL chứng minh 3b thực tế.",
+    "should_trigger": true
+  }
+]

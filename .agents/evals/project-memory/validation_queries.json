@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Tìm bài học liên quan cloud-init trước khi lập kế hoạch, không tải hết body.",
+    "should_trigger": true
+  },
+  {
+    "query": "Mở README để xem tên repo, thao tác đọc đơn giản ngoài phiên substantive.",
+    "should_trigger": false
+  },
+  {
+    "query": "Đọc memory dự án khách hàng khác để copy vào đây, không có quyền.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kết thúc phiên, nêu bài học nào thực sự thay đổi cách làm.",
+    "should_trigger": true
+  },
+  {
+    "query": "Bài học có ích dự án khác, đánh dấu đề xuất nhưng không tự chuyển.",
+    "should_trigger": true
+  },
+  {
+    "query": "Thêm cấu hình RAM 24GB đã có trong context vào docs triển khai, không ghi lesson.",
+    "should_trigger": false
+  },
+  {
+    "query": "Giải thích khái niệm memory leak trong Python nói chung, ngoài Project.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kiểm tra file memory có tên sai và thiếu dòng summary, sửa sau review.",
+    "should_trigger": true
+  }
+]

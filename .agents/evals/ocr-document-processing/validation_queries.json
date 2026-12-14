@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Ảnh sang chữ bằng CPU offline, làm API trả worker và text.",
+    "should_trigger": true
+  },
+  {
+    "query": "Upload ảnh liên tục làm app treo, giới hạn concurrency và trả busy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Text nhận dạng có HTML, sửa UI để không thực thi markup.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tạo fixture tiếng Anh kiểm normalized matching của pipeline OCR.",
+    "should_trigger": true
+  },
+  {
+    "query": "Cấu hình HAProxy chia đều request OCR tới các worker healthy.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cài OpenStack All-in-One trên VMware.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prometheus không tự phát hiện worker OCR mới.",
+    "should_trigger": false
+  },
+  {
+    "query": "Ghi lesson đã kiểm chứng về lỗi OCR timeout vào memory.",
+    "should_trigger": false
+  }
+]

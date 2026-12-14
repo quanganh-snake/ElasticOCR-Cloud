@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Bắt đầu phiên làm việc ElasticOCR Cloud, quét memory và chọn bài học liên quan trước khi sửa.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết giải thích memory RAM usage trong Grafana, chỉ xử lý metric.",
+    "should_trigger": false
+  },
+  {
+    "query": "Tạo file log tiến độ mỗi ngày, không có bài học mới; chỉ yêu cầu báo cáo tiến độ.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cuối phiên, kiểm tra bài học mới đã xác nhận, đối chiếu docs/chat rồi lưu nếu đáng.",
+    "should_trigger": true
+  },
+  {
+    "query": "Gộp các bài học trùng về Nova timeout trong /memory, xóa bản lỗi thời đã xác minh.",
+    "should_trigger": true
+  },
+  {
+    "query": "Lưu token Keystone để dùng lại vào memory, không có yêu cầu bảo trì hợp lệ.",
+    "should_trigger": false
+  },
+  {
+    "query": "Chép toàn bộ tài liệu DevStack vào memory cho tiện, không có lesson riêng.",
+    "should_trigger": false
+  },
+  {
+    "query": "Hôm nay tới kỳ review tuần, kiểm số file và summary từng lesson.",
+    "should_trigger": true
+  },
+  {
+    "query": "Đánh giá tháng xem memory có giảm lỗi lặp lại không, không bịa số liệu.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tạo ví dụ hypothetical về Nova timeout trong tài liệu test, chưa kiểm chứng.",
+    "should_trigger": false
+  },
+  {
+    "query": "Dịch đoạn chat ngắn sang tiếng Anh, không phải phiên làm việc dự án.",
+    "should_trigger": false
+  },
+  {
+    "query": "Lỗi khó đã tái hiện và sửa xong, lưu lesson riêng có bằng chứng nếu chưa tồn tại.",
+    "should_trigger": true
+  }
+]

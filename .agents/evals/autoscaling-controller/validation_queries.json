@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Viết mock SDK tests cho min/max, cooldown và threshold inclusive.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết báo cáo giải thích thuật toán từ code đã có.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cài Prometheus OpenStack service discovery.",
+    "should_trigger": false
+  },
+  {
+    "query": "Restart controller mất counter, khôi phục trạng thái từ Nova và HAProxy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Hai process autoscaler cùng chạy, thiết kế single writer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tạo flavor worker.small trong OpenStack.",
+    "should_trigger": false
+  },
+  {
+    "query": "Ghi lại bài học duplicate VM đã có bằng chứng, không sửa code.",
+    "should_trigger": false
+  },
+  {
+    "query": "HAProxy reload mất runtime membership, reconcile lại worker ready.",
+    "should_trigger": true
+  }
+]

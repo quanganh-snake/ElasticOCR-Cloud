@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Kiểm tra promtool trước reload prometheus.yml.",
+    "should_trigger": true
+  },
+  {
+    "query": "HAProxy runtime add server sau khi target UP, sửa controller membership.",
+    "should_trigger": false
+  },
+  {
+    "query": "Chọn VM scale-in và drain an toàn.",
+    "should_trigger": false
+  },
+  {
+    "query": "Xóa VM rồi target vẫn còn, chẩn đoán discovery refresh.",
+    "should_trigger": true
+  },
+  {
+    "query": "Thêm Grafana p95 OCR từ histogram bucket và số tài liệu thành công mỗi phút.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết báo cáo monitoring từ dashboard đã chụp, không sửa dashboard.",
+    "should_trigger": false
+  },
+  {
+    "query": "Lưu bài học Prometheus đã xác nhận vào memory.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kiểm tra 2b bằng metrics tự xuất hiện khi Nova launch, giải thích pull.",
+    "should_trigger": true
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Laptop Acer 32GB win10, hướng dẫn dựng cloud-host bằng VMware rồi cài DevStack từ đầu.",
+    "should_trigger": true
+  },
+  {
+    "query": "VM ACTIVE nhưng không resolve DNS ra Internet, kiểm Neutron router.",
+    "should_trigger": false
+  },
+  {
+    "query": "Sửa cloud-init.yaml để tự chạy Node Exporter khi boot.",
+    "should_trigger": false
+  },
+  {
+    "query": "Ubuntu VM đã bật nested nhưng ls /dev/kvm báo không tồn tại, kiểm tra giúp.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nova báo NoValidHost dù còn RAM, xem Placement và compute service giúp mình.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nova đã tạo VM xong nhưng HAProxy chưa add backend, sửa reconcile.",
+    "should_trigger": false
+  },
+  {
+    "query": "Viết query PromQL CPU trung bình mỗi instance.",
+    "should_trigger": false
+  },
+  {
+    "query": "Horizon không mở sau stack.sh, kiểm tra dịch vụ dashboard và API xác thực.",
+    "should_trigger": true
+  },
+  {
+    "query": "Pin phiên bản DevStack nào phù hợp Ubuntu 24.04 và lập preflight trước khi cài.",
+    "should_trigger": true
+  },
+  {
+    "query": "Viết JMeter plan cho /api/ocr qua port 8080.",
+    "should_trigger": false
+  },
+  {
+    "query": "Horizon launch được rồi, làm golden image có agent tự start.",
+    "should_trigger": false
+  },
+  {
+    "query": "Tạo flavor worker.small và image Ubuntu, boot thử VM qua CLI để nghiệm thu 1a.",
+    "should_trigger": true
+  }
+]

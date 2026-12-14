@@ -27,15 +27,16 @@ build/
 *.img
 *.qcow2
 *.vmdk
+*.ova
 *.jtl
 results/
 artifacts/
 uploads/
 tmp/
 
-# Generated/private agent state
-.agents/
+# Generated/private local agent state
 .codex/
+/.agents/skills/speckit-*/
 
 # Editors and operating systems
 .vscode/
@@ -44,3 +45,4 @@ tmp/
 Thumbs.db
 *.tmp
 *.swp
+node_modules/

@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Nova compute service down sau restart cloud-host, khoanh vùng lỗi.",
+    "should_trigger": true
+  },
+  {
+    "query": "OpenStack API trả danh sách VM tốt, thêm cooldown cho autoscaler.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cập nhật báo cáo phần phân công thành viên và trích dẫn.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kiểm tra cloud-host 24GB có đủ cho 3 worker không, đừng tăng overcommit mù.",
+    "should_trigger": true
+  },
+  {
+    "query": "Keystone token issue lỗi 503, giúp xác định service nào hỏng.",
+    "should_trigger": true
+  },
+  {
+    "query": "VM ping được nhưng Prometheus trong Docker không tới :9100, tìm route.",
+    "should_trigger": false
+  },
+  {
+    "query": "Hãy ghi bài học đã xác nhận về KVM vào memory, không cần sửa infra.",
+    "should_trigger": false
+  },
+  {
+    "query": "VM kvm acceleration không hoạt động, so sánh fallback QEMU với native Ubuntu.",
+    "should_trigger": true
+  }
+]
